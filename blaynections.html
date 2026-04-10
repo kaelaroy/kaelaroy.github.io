@@ -1,5 +1,3 @@
-
-
 <html>
     <!--This is a blank template based on Thomas Colthurst's puzzle, tweaked to be 15 x 15 instead of 45 x 45 -->
     <!-- 2025 by Thomas Colthurst -->
@@ -11,6 +9,10 @@
     <style>
         body {
   background-color: white; /* Or #fff or #ffffff */
+}
+
+button {
+  text-transform: uppercase;
 }
 
 .bigbut {
@@ -71,7 +73,7 @@ width:100%; height:100%; display:block;
    Score: <span id="score">0</span> &nbsp; Mistakes: <span id="mistakes">0</span> &nbsp;
     <button type="button" id="deselect" style="" disabled onclick="deselect()">Deselect</button>
 </div>
-<div style="padding-top: 16px; position: absolute" id="board"></div>
+<div style="padding-top: 30px; position: absolute" id="board"></div>
 
     </body>
         <script>
@@ -94,60 +96,45 @@ width:100%; height:100%; display:block;
         // CATEGORIES HERE: Write category name and accompanying words in the spaces below. 
         
         var cats = {};
-            
-            
-            // #1.  
-            //cats [""] = ["","","","","","","","","","","","","","",""];
-            
-            // #2
-            //cats [""] = ["","","","","","","","","","","","","","",""];
-            
-            // #3.  
-            //cats [""] = ["","","","","","","","","","","","","","",""];
 
-            // #4.  
-            //cats [""] = ["","","","","","","","","","","","","","",""];
+        //The Choir
+        cats ["Tempris NPCs"] = ["Caliban", "Aleksei", "Devran", "Danelise", "Rhu", "Amaro", "Vickas", "Nadine", "Viktor", "Mira", "Xaman'Ek", "Allure", "Duristren", "Hesna", "Bianca"];
+        
+//NEED 6 MORE vvv 
+        // Kaela
+        cats ["Heated Rivalry title cards"] = ["December 2008 Regina Saskatchewan", "Six months later", "Las Vegas", "Major Hockey League Draft", "Tampa Bay", "Nashville", "Ottawa", "Sochi", "Boston"];
+        
+        //Micah and Jeff
+        cats ["Horror feature creatures"] = ["Vampire", "Witch", "Zombie", "Slasher", "Werewolf", "Mummy", "Doll", "Demon", "Ghost", "Poltergeist", "Antichrist", "Mutant", "Serial killer", "Clown", "AI"];
+        
+        //Bex
+        cats ["Bandom"] = ["Gerard", "Pete", "Sweet Little Dudes", "The groom's bride is a whore", "Summer of Like", "The Black Parade", "Down, Down", "Baby baby baby", "Bongo game", "Tour bus", "Fog, Sheets and Thunder", "Going to get coffee", "Mario Mustache", "Ryan", "Projekt Revolution "];
+        
+        //Frederick
+        cats ["Terms associated with the Alien franchise"] = ["Fury", "Ash", "Resurrection", "David", "Jones", "Game Over", "Egg", "Giger", "Drone", "Engineer", "Queen", "Scott", "Newt", "Bishop", "Covenant"];
+        
+        //Kel
+        cats ["ao3 tags"] = ["Dead Dove: Do Not Eat", "Author has already arranged a ride to church", "Whump", "Enemies to Lovers", "Omegaverse", "Mpreg", "Fluff", "Hurt/Comfort", "Soulmates", "Slow Burn", "Found Family", "Age Difference ", "Dubcon", "Creator Chose Not To Use Archive Warnings", "canon divergence"];
+//NEED ONE MORE        
+        //Jane
+        cats ["places that exist in both Canada & the USA"] = ["Vancouver", "Toronto", "Paris", "Langley", "Montreal", "Dawson", "New Brunswick", "Miami", "Fenwick", "Joliette", "Delhi", "Troy", "Woodstock", "Cleveland", ""];
+        
+        //everyone
+        cats ["Movies Set in NOLA"] = ["Skeleton Key", "The Pelican Brief", "Runaway Jury", "Live and Let Die", "Hard Target", "Mississippi Grind", "Déja Vu", "Cat People", "A Streetcar Named Desire", "The Big Easy", "The Curious Case of Benjamin Button", "Interview with the Vampire", "Green Book", "Now You See Me", "Girls Trip"];
+        
+        //everyone
+        cats ["Musicals"] = ["Hadestown", "Tick, Tick, Boom", "Rocketman", "A Star is Born", "Rock of Ages", "Pitch Perfect", "Spring Awakening", "Oklahoma", "Chicago", "Rent", "Xanadu", "Tommy", "Help!", "Hairspray", "Jesus Christ Superstar"];
+        
+        //slod
+        cats ["Critlcal Role Characters"] = ["Grog", "Keyleth", "Percy", "Pike", "Scanlan", "Vax", "Vex", "Nott", "Beau", "Caduceus", "Caleb", "Fjord", "Jester", "Mollymauk", "Yasha"];
+        cats ["Hamilton characters"] = ["King George", "Philip", "Maria Reynolds", "Lafayette", "Jefferson", "Angelica", "Eliza", "Peggy", "Burr", "Laurens", "Hamilton", "George Washington", "Madison", "Hercules", "Theodosia"];
+        cats ["Single-word State Capitals"] = ["Montgomery", "Atlanta", "Dover", "Denver", "Albany", "Pierre", "Austin", "Raleigh", "Trenton", "Olympia", "Cheyenne", "Richmond", "Columbus", "Salem", "Jackson"];
+        cats ["Jeni's Ice Cream Flavors"] = ["Brambleberry Crisp", "Brown Butter Almond Brittle", "Darkest Chocolate", "Double Dough", "Honey Vanilla Bean", "Bay Leaf Cheesecake", "Blackout Chocolate Cake", "Gooey Butter Cake", "House Coffee", "High Five Candy Bar", "Powdered Jelly Donut", "Boston Creme Pie", "Green Mint Chip", "Cookies in Cream", "Milkiest Chocolate"];
+        cats ["Starbucks Beverages"] = ["Blonde Roast", "Caffe Misto", "Lavender Latte", "Cappuccino", "White Chocolate Mocha", "Nitro Cold Brew", "Iced Coffee", "Iced Flat White", "London Fog", "Chai Latte", "Pistachio Frappuccino", "Pink Cannon Ball", "Dragon Drink", "Cold Milk", "Hot Chocolate"];
+        cats ["Oil Paint Colors"] = ["Winsor Yellow", "Cadmium Red", "Alizarin Crimson", "Viridian Green", "French Ultramarine", "Yellow Ochre", "Burnt Sienna", "Titanium White", "Cadmium Yellow", "Cobalt Blue", "Payne's Grey", "Manganese Violet", "Cerulean Blue", "Raw Umber", "Emerald Green"];
+        cats ["Professional Wrestling Holds"] = ["camel clutch", "chinlock", "clawhold", "crossface", "fish hook", "bite of the dragon", "stetch plum", "headscissors", "Nelson", "banana split", "bear hug", "Boston Crab", "backbreaker", "heel hook", "figure-four"];
             
-            // #5
-            //cats [""] = ["","","","","","","","","","","","","","",""];
-
-            // #6
-            //cats [""] = ["","","","","","","","","","","","","","",""];
-
-             // #7.  
-             //cats [""] = ["","","","","","","","","","","","","","",""];
-             
-             // #8.  
-            //cats [""] = ["","","","","","","","","","","","","","",""];
-
-              // #9.  
-              //cats [""] = ["","","","","","","","","","","","","","",""];
-              
-              // #10.
-              //cats [""] = ["","","","","","","","","","","","","","",""];
-              
-              // #11. 
-              //cats [""] = ["","","","","","","","","","","","","","",""];
-              
-              // #12.  
-              //cats [""] = ["","","","","","","","","","","","","","",""];
-              
-              // #13.  
-              //cats [""] = ["","","","","","","","","","","","","","",""];
-              
-              // #14.  
-              //cats [""] = ["","","","","","","","","","","","","","",""];
-              
-              // #15
-              //cats [""] = ["","","","","","","","","","","","","","",""];
-
-		
-              
-              
-              
-              
-       
-            // Functions
+           // Functions
             
             function deselect() {
               if (selected != 0) {
